@@ -1,6 +1,8 @@
 # 月背基地 · Moonflight
 
-**本项目由 AI 生成。** 场景建模和摄影机运动参考了 [Bilibili 视频 BV1m4Tz6kEg7](https://www.bilibili.com/video/BV1m4Tz6kEg7/) 的 **00:02–02:44** 片段。
+**原素材来自《原神》霜月地图。本项目由 AI 生成。**
+
+本项目参考了他人录制的《原神》实机画面，具体为 [Bilibili 视频 BV1m4Tz6kEg7](https://www.bilibili.com/video/BV1m4Tz6kEg7/) 的 **00:02–02:44** 片段。
 
 使用 Blender 重建从环港到光门断阶的飞行路线。全程 162 秒，60 fps，共 9,720 帧。可以直接编辑三维场景，也可以在离线图录里沿摄影机轨迹检查建筑和机械构件。
 
@@ -71,6 +73,6 @@ gh release download v1.0.0 --repo MasqRd0/Moonflight --dir output --pattern "*.b
 
 ## 参考来源与重建范围
 
-本项目为非官方 AI 场景重建，参考了 [Bilibili 视频 BV1m4Tz6kEg7](https://www.bilibili.com/video/BV1m4Tz6kEg7/)。机位和尺度依据可见地标及透视关系估算，背面和遮挡处按相邻结构补建。飞行人物、游戏界面与水印未在 Blender 中建模。少量隐蔽接头于分段渲染后补齐。
+本项目为《原神》霜月地图的非官方场景重建。机位和尺度依据可见地标及透视关系估算，背面和遮挡处按相邻结构补建。飞行人物、游戏界面与水印未在 Blender 中建模。少量隐蔽接头于分段渲染后补齐。
 
 原片、音频及相关游戏素材的权利归各自权利人所有。引用来源仅用于说明参考关系，不代表获得了第三方素材的再分发许可。

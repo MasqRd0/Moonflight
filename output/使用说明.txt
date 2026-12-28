@@ -1,6 +1,7 @@
 ﻿月背基地    /    MOONFLIGHT
 
-本项目由 AI 生成。建模与运镜参考了 Bilibili 视频 BV1m4Tz6kEg7。
+原素材来自《原神》霜月地图。本项目由 AI 生成，属于非官方场景重建。
+参考视频    Bilibili 视频 BV1m4Tz6kEg7，内容为他人录制的《原神》实机画面。
 参考链接    https://www.bilibili.com/video/BV1m4Tz6kEg7/
 下载地址    https://github.com/MasqRd0/Moonflight/releases/tag/v1.0.0
 原片区间    00:02 至 02:44，时长 162 秒
