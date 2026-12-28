@@ -1,0 +1,65 @@
+#onBoard{margin:auto;box-sizing:border-box;border:1px solid #394453;border-radius:12px;background:#101720;color:var(--ink);padding:0;width:min(94vw,calc((94dvh - 168px)*16/9),1900px);min-width:min(780px,94vw);height:min(95dvh,calc(52.875vw + 170px),1239px);max-width:none;max-height:95dvh;overflow:hidden}
+#onBoard::backdrop{background:#03070aee}
+#onBoard[open]{display:flex;flex-direction:column}
+#onBoard .ic{width:33px;height:33px;flex:none;padding:0}#onBoard .ic svg{width:17px;height:17px}
+#openFlight,#onBoard button{font-family:inherit}
+.skyTop,.skyInfo,.skyTopName,.skyProgress,.skyStyles,.skyActions,.skyActions button,#openFlight{display:flex;align-items:center}
+.skyTop,.skyInfo{gap:16px;justify-content:space-between}
+.skyTop{height:61px;flex:none;border-bottom:1px solid var(--edge);padding:0 17px 0 22px}
+.skyTopName{gap:12px;flex:1;min-width:0;font-size:16px;white-space:nowrap}
+.skyTopName i{height:14px;width:1px;background:#415162;margin:0 3px}
+.skyTopName svg{height:20px;width:20px;color:var(--gold);flex:none}
+#skyZone{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#a2b1bf;font-size:13px}
+.skyStyles{gap:2px;background:#0b1118;padding:3px;border-radius:6px;border:1px solid var(--edge)}
+.skyStyles button{height:25px;padding:0 11px;font-size:12px;white-space:nowrap;color:#becbd5;border-radius:4px}
+.skyStyles button:hover{color:#fff;background:#1d2834}.skyStyles button[aria-pressed=true]{color:var(--gold);background:#392e20}
+.skyFrame{position:relative;background:#05080d;display:flex;align-items:center;justify-content:center;flex:1;min-height:0;min-width:0;width:100%;container-type:size;overflow:hidden}
+#liveMesh{width:min(100cqw,177.777778cqh);height:auto;aspect-ratio:16/9;flex:none;display:block;cursor:crosshair;outline-offset:-1px;touch-action:manipulation}
+#skyBusy{position:absolute;inset:0;display:grid;place-items:center;background:#09121b72;color:#e6d1a8;font-size:13px;letter-spacing:.035em}
+#skyBusy span{border-radius:6px;padding:11px 16px;background:#0b131eee;max-width:87%}
+.skyBottom{flex:none;background:#101720;border-top:1px solid var(--edge);padding:0 18px}
+.skyProgress{height:53px;gap:8px}
+#skyClock{flex:none;font:13px var(--numerals);width:78px;color:var(--gold);text-align:center}
+#skySlider{appearance:auto;min-width:30px;width:80px;flex:1;accent-color:var(--gold);cursor:ew-resize;margin:0 7px}
+#skyPlay{color:var(--gold)}
+.skyProgress label{font:13px var(--numerals);color:#8ea3b5}
+#skyNumber{appearance:textfield;background:#0b121c;border:1px solid #364457;border-radius:4px;padding:4px;color:#e1ebf5;text-align:center;width:58px;min-width:38px;font:13px var(--numerals)}
+#skyNumber::-webkit-inner-spin-button,#skyNumber::-webkit-outer-spin-button{appearance:none;margin:0}
+.skyInfo{height:54px;min-width:0;border-top:1px solid var(--edge);padding:0 1px 1px 5px}
+#skyName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#a8b7c7;font-size:13px;user-select:text}
+#skyName.chosen{color:#f0d096}
+.skyActions{flex:none;gap:5px}
+.skyActions button{padding:0 10px;gap:7px;height:30px;white-space:nowrap;font-size:13px;color:#d3dce6;border-radius:4px}
+.skyActions button:hover{background:#202d3e;color:white}
+.skyActions #skyBack{color:var(--gold)}
+.skyActions button svg,#openFlight svg{width:16px;height:16px}
+#openFlight{height:32px;padding:0 8px;gap:6px;white-space:nowrap;font-size:12px;color:var(--gold);border:1px solid #bca27559;border-radius:5px}
+#openFlight:hover{background:#443823;color:#fff1d1}
+@media(max-width:760px),(max-height:615px){
+ #onBoard{border:0;border-radius:0;min-width:0;width:100vw;height:100dvh;max-height:100dvh}
+ .skyTop{padding:0 10px;gap:10px;height:49px}.skyTopName{gap:7px;font-size:14px}.skyTopName svg{width:17px;height:17px}
+ .skyFrame{flex:1;max-height:none;aspect-ratio:auto}
+ .skyBottom{padding:0 12px env(safe-area-inset-bottom)}
+ .skyInfo,.skyProgress{height:45px;gap:4px}
+ .skyActions{gap:3px}.skyActions button{font-size:12px;padding:0 6px;gap:4px}
+ #skyName{font-size:12px}.skyStyles button{font-size:12px;padding:0 9px}
+}
+@media(max-width:630px){
+ #moviebuttons .vsep,#moviebuttons .tag{display:none}#moviebuttons{gap:9px}#openFlight{height:28px;gap:4px;padding:0 6px;font-size:11px}
+ #runtime{font-size:11px}
+ .skyInfo{flex-direction:column;gap:7px;height:auto;align-items:stretch;padding:12px 0 15px}
+ .skyActions{justify-content:flex-end}.skyTopName i,#skyZone{display:none}
+ .skyProgress label{display:none}.skyProgress{gap:2px}#skyNumber{width:46px}#skyClock{font-size:11px;width:68px}#skySlider{margin:0 4px}
+ .skyTopName{font-size:13px}.skyStyles button{padding:0 8px}
+}
+@media(max-width:420px){#moviebuttons .count{display:none}.skyActions button{padding:0 4px}.skyTopName svg{display:none}}
+@media(max-height:480px){.skyTop,.skyInfo,.skyProgress{height:35px}.skyStyles{padding:1px}.skyStyles button{height:23px}#onBoard .ic{width:29px;height:29px}}
+
+#liveMesh{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#liveMesh.tracking{cursor:grabbing}
+#skyRestore{display:flex;position:absolute;right:14px;bottom:13px;align-items:center;gap:7px;border:1px solid #756448;padding:7px 11px;color:#f2d29e;letter-spacing:.03em;background:#10151ded;border-radius:5px;font-size:12px;line-height:1.4}
+#skyRestore:hover{color:#fff0c9;background:#322b20}
+#skyRestore svg{height:15px;width:15px}
+#skyRestore[hidden]{display:none}
+@media(max-width:630px),(max-height:450px){#skyRestore{bottom:8px;right:9px;padding:5px 8px;font-size:11px}}
+

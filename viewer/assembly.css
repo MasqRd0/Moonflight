@@ -1,0 +1,100 @@
+#assembly{box-sizing:border-box;width:min(96vw,1820px);max-width:none;max-height:none;height:min(93dvh,1140px);padding:0;background:#10161e;border:1px solid #34404e;border-radius:12px;color:var(--ink);isolation:isolate;overflow:hidden;touch-action:manipulation}
+#assembly[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#assembly::backdrop{background:#03070aee}
+#assembly button,#assembly select,#assembly input{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",Arial,sans-serif}
+.modHeader,.modFooter,.modHeading,.modLinks,.modTools,.modStyle,.modLabel,.modFind,#modExplode,.modSelected{display:flex;align-items:center}
+.modHeader,.modFooter,.modLabel{justify-content:space-between;gap:16px}
+.modHeader,.modFooter{padding:12px 21px;min-width:0}
+.modHeader{min-height:61px;border-bottom:1px solid var(--edge)}.modHeader .row{flex-shrink:0;gap:12px}
+.modHeading{gap:12px;min-width:0}.modHeading svg{width:21px;height:21px;color:var(--gold)}#assemblyTitle{font-size:16px;letter-spacing:.05em;white-space:nowrap}#assemblyGroup{color:#acb9c6;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.modHeading i,.modTools i{display:block;background:#48505b;width:1px;height:15px;margin:0 4px;flex:none}
+#assembly #modDrawer{display:none}
+.modBody{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,22vw,350px);min-height:0;position:relative}
+.modSide{display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0;background:#131a23;border-left:1px solid var(--edge)}
+.modFilters{display:grid;gap:9px;padding:18px 17px 0}
+#assembly .modFilters select,.modFind{min-width:0;width:100%;height:38px;background:#0e151d;padding:0 9px;border:1px solid #333f4a;border-radius:5px;font-size:13px;outline-offset:0;cursor:pointer}
+.modFind{gap:8px;cursor:text;color:#8e9caa}.modFind:focus-within{border-color:#a88d63}
+.modFind svg{width:16px;height:16px}#assembly .modFind input{width:0;min-width:0;flex:1;background:none;border:0;padding:0;font-size:13px;outline:0;color:#dfe6eb}
+.modLabel{padding:18px 18px 8px;color:#a2b0bf;font-size:12px}.modLabel .mono{font-size:12px}
+#modRows{overflow-y:auto;min-height:0;overscroll-behavior:contain;padding:0 8px 14px;scrollbar-width:thin;scrollbar-color:#465162 transparent}
+#modRows button{display:block;text-align:left;font-size:13px;line-height:1.48;padding:9px 10px;color:#ccd3db;width:100%;border-radius:5px;overflow-wrap:anywhere}
+#modRows button span{display:block;font-size:11px;color:#98a5b0;margin-top:2px}#modRows button:hover{background:#222c38}#modRows button.chosen{background:#322e27;color:#f4d398}#modRows button.chosen span{color:#c6ae87}
+#modRows p{padding:9px 10px;color:#9ba8b6}
+.modStage{position:relative;overflow:hidden;min-width:0;min-height:0;background:#243040;isolation:isolate}
+#meshCanvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;cursor:grab;outline:0}
+#meshCanvas.spin{cursor:grabbing}#meshCanvas.shift{cursor:move}
+.modOverlay{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:absolute;left:20px;right:20px;top:18px;pointer-events:none}
+.modHint{color:#fff;text-shadow:0 1px 4px #0009;letter-spacing:.02em;font-size:12px}.modHint span{display:block}.modHint #modHint{color:#c3cedc;font-size:11px;margin-top:4px}
+.modStyle,.modTools,#modExplode{background:#10161eed;border:1px solid #8391a352;border-radius:7px;box-shadow:0 4px 16px #0203091c;pointer-events:auto;padding:4px;gap:2px}
+.modStyle button,.modTools button,#modDrawer,.modLinks button{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#ced6df;font-size:13px;white-space:nowrap;padding:0 12px;height:34px;border-radius:5px}
+.modStyle button{font-size:12px;height:28px}.modTools button svg,.modLinks button svg{width:16px;height:16px}
+.modStyle button:hover,.modTools button:hover,.modLinks button:hover,#modDrawer:hover{color:#fff;background:#273340}
+#assembly [aria-pressed="true"],#modDrawer[aria-expanded="true"]{background:#403628;color:#f0ce91}
+.modControls{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+#modExplode{width:100%;padding:9px 15px;gap:12px;font-size:12px;white-space:nowrap}
+#modExplode output{flex:none;width:35px;text-align:right;color:var(--gold);font:12px var(--numerals)}
+#explosion{width:10px;flex:1;margin:0;accent-color:var(--gold);height:20px;cursor:ew-resize}
+#modBusy{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#e3e8ed;background:#16212dcc;font-size:13px;letter-spacing:.06em}
+#modBusy span{background:#0d141bd9;padding:15px 21px;border:1px solid #e9c78927;border-radius:7px;max-width:min(89%,520px)}
+.modFooter{min-height:68px;border-top:1px solid var(--edge)}.modSelected{gap:18px;min-width:0}
+#modItem{font-size:15px;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#modDetail{font-size:12px;color:#9cabb8;white-space:nowrap}
+.modLinks{gap:9px;flex:none}.modLinks button{font-size:12px;color:#dac090;border:1px solid #e7c68b45}
+#partActions #toModel{color:#0e1218;background:#e2c698;border-radius:4px;padding:2px 8px;gap:5px}
+#partActions #toModel:hover{background:#ffe0a6;color:#090e14}
+@media(max-width:1110px){.modSelected{align-items:flex-start;flex-direction:column;gap:3px}#modItem{max-width:100%;font-size:14px}.modBody{grid-template-columns:minmax(0,1fr) 252px}.modTools button{padding:0 10px}.modHint #modHint{display:none}}
+@media(max-width:875px),(max-height:545px){
+ #assembly{width:100vw;height:100dvh;border-radius:0;border:none}
+ .modHeader,.modFooter{padding:7px 14px;gap:10px}
+ .modHeader{min-height:51px}.modFooter{min-height:57px}
+ #assembly #modDrawer{display:inline-flex;padding:0 6px;gap:5px}
+ #modDrawer svg{width:16px;height:16px}
+ .modBody{display:block;overflow:hidden}.modStage{width:100%;height:100%}
+ .modSide{display:none;position:absolute;top:0;right:0;bottom:0;width:min(86%,326px);box-shadow:-22px 0 65px #0d141d66}
+ #assembly.choosing .modSide{display:grid}
+ .modControls{bottom:12px}.modOverlay{top:12px;left:13px;right:12px}
+ .modHint{font-size:11px}.modHeading{gap:8px}
+ .modHeader .row{gap:5px}.modHeader .ic{width:32px;height:32px}
+ #assemblyTitle{font-size:14px}.modHeading svg{width:18px;height:18px}
+ .modFilters{padding:10px 12px 0;gap:5px}.modLabel{padding:10px 14px 5px}
+ .modLinks button{padding:0 8px;gap:4px}.modLinks{gap:6px}#modDetail{font-size:11px}
+}
+@media(max-width:600px){
+ .modOverlay{align-items:center}.modStyle button{height:26px;font-size:11px;padding:0 9px}
+ .modHint{max-width:45%}#modCopy span{display:none}
+ #modItem{font-size:13px}.modLinks button{font-size:11px}
+ .modTools button{padding:0 8px;gap:4px;font-size:12px}.modTools i{margin:0 1px}
+ .modSelected{max-width:calc(100% - 160px)}#modDetail{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ #assembly .modFilters select,#assembly .modFind input{font-size:16px}
+}
+@media(max-width:460px){.modHeading i,#assemblyTitle{display:none}#assemblyGroup{font-size:13px;color:var(--ink)}.modFooter{padding:9px 11px calc(9px + env(safe-area-inset-bottom))}.modControls{bottom:18px}}
+@media(max-height:535px){
+ .modFilters{grid-template-columns:86px minmax(0,1fr)}#assembly .modFilters select,.modFind{font-size:12px;height:31px}.modFind{grid-column:1/-1}
+ .modOverlay{top:7px}.modControls{bottom:7px;gap:4px}
+ #modExplode{padding:4px 10px}.modTools button{height:26px}.modFooter,.modHeader{min-height:41px;padding:4px 12px}
+ .modLinks button{height:28px}.modSelected{display:flex;align-items:center;flex-direction:row;gap:14px}#modDetail{display:none}
+ .modStyle button{height:23px}.modHeading i,#assemblyTitle{display:none}
+}
+
+#modSlice{width:100%;min-width:256px;display:flex;align-items:center;background:#10161eed;pointer-events:auto;border-radius:7px;border:1px solid #8391a352;box-shadow:0 4px 16px #0203091c;gap:10px;padding:6px 11px 6px 6px}
+#cutAmount{margin:0;height:23px;accent-color:var(--gold);cursor:ew-resize;min-width:0;width:50px;flex:1}
+#cutDir{cursor:pointer;outline-offset:0;background:#1b2632;border:0;border-radius:4px;color:#d3dbe6;padding:5px 3px;font-size:12px}
+#cutValue{color:var(--gold);font:12px var(--numerals);width:44px;text-align:right}
+#modelTab:hover{color:var(--gold)}
+@media(max-width:1080px){.modTools button{padding:0 8px}}
+@media(max-width:510px){.tabs{gap:10px}.tabs .tab{gap:6px;font-size:13px;letter-spacing:.035em}.tabs .tab svg{width:16px;height:16px}.modTools button{padding:0 7px}.modTools [data-model="reset"] svg,.modTools [data-model="frame"] svg{display:none}.modTools{gap:0}}
+@media(max-width:370px){.tabs .tab{font-size:12px;letter-spacing:0}.tabs .tab svg{display:none}.tabs{gap:7px}.modTools button{font-size:12px;padding:0 7px}.modTools [data-model="whole"] svg{display:none}}
+@media(max-height:505px){#modSlice{padding:2px 9px 2px 4px}#cutDir{font-size:11px;padding:3px}.modControls{bottom:6px}}
+
+#pathInk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#pathMode svg,#pathControls svg{width:16px;height:16px}
+#pathMode:not([aria-pressed="true"]){color:var(--gold)}
+#pathControls{width:100%;display:flex;align-items:center;gap:8px;padding:4px 8px;background:#10161ef2;pointer-events:auto;border-radius:7px;border:1px solid #8391a352;box-shadow:0 4px 16px #0203091c}
+#pathControls button{display:grid;place-items:center;height:28px;width:27px;border-radius:4px;color:#dce4e9}
+#pathControls button:hover{background:#ffffff20;color:white}
+#pathFrame{min-width:53px;flex:1;width:45px;accent-color:#a9d5e8;cursor:ew-resize}
+#pathTime{font:12px var(--numerals);color:var(--gold)}
+#pathControls #followPath{color:var(--gold)}
+@media(max-width:750px){#pathMode{padding-inline:7px}.modStyle button{padding-inline:8px}}
+@media(max-width:530px){.modHint{display:none}.modOverlay{justify-content:center}.modStyle{max-width:100%}.modStyle button{font-size:12px}#pathControls{gap:3px}}
+@media(max-height:505px){#pathControls button{height:23px}#pathControls{padding:2px 6px}#pathMode svg{display:none}.modStyle{gap:1px}.modStyle button{font-size:11px}}
+

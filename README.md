@@ -10,6 +10,8 @@
 
 ## 下载
 
+**首次使用建议下载 [离线工程包](https://github.com/MasqRd0/Moonflight/releases/download/v1.0.0/Moonflight_Offline.zip)**（1.44 GB）。解压后打开 `Moonflight/index.html` 即可查看模型和播放成片。包内含可编辑的 Blender 工程、离线图录、机位数据和两条无声影片。对比视频单独下载。
+
 | 文件 | 内容 | 大小 |
 | --- | --- | ---: |
 | [Moonflight.blend](https://github.com/MasqRd0/Moonflight/releases/download/v1.0.0/Moonflight.blend) | 可独立打开的 Blender 工程，含模型、材质、灯光、摄影机及动画 | 164 MB |
@@ -19,7 +21,7 @@
 
 对比视频左侧画面和音频来自[原片](https://www.bilibili.com/video/BV1m4Tz6kEg7/)，右侧是 AI 生成的 Blender 场景渲染。两侧均居中裁切至 1920 × 2160，等宽拼接。
 
-工程和视频保存在 [Releases](https://github.com/MasqRd0/Moonflight/releases/tag/v1.0.0) 中。下载后可用 [SHA-256 校验值](SHA256SUMS.txt) 核对文件。
+离线包、工程和视频保存在 [Releases](https://github.com/MasqRd0/Moonflight/releases/tag/v1.0.0) 中。下载后可用 [SHA-256 校验值](SHA256SUMS.txt) 核对文件。
 
 ## 打开工程
 
@@ -29,7 +31,7 @@
 
 ## 离线浏览
 
-下载 [仓库 ZIP](https://github.com/MasqRd0/Moonflight/archive/refs/tags/v1.0.0.zip) 并解压，用支持 WebGL 2 的浏览器打开 `output/index.html`。请保留同级的 `assets/` 目录。
+如果只需要图录和代码，可下载 [仓库 ZIP](https://github.com/MasqRd0/Moonflight/archive/refs/tags/v1.0.0.zip) 并解压，用支持 WebGL 2 的浏览器打开 `output/index.html`。请保留同级的 `assets/` 目录。
 
 - 在「建筑详览」中按 `/` 搜索，按 `I` 点选构件，按 `3` 查看三维模型。
 - 在「飞行镜头」中选择「摄影机视图」，输入帧号查看模型。例如，第 3901 帧可看巡灯，第 4258 帧可看交会的货匣。
@@ -44,6 +46,28 @@
 | [ViewIndex.json](output/ViewIndex.json) | 供程序读取的 400 个详览机位数据 |
 
 成片从第 1 帧开始。原片时间等于成片时间加 2 秒。摄影机四元数顺序为 W、X、Y、Z，局部负 Z 轴朝前，正 Y 轴朝上。
+
+## 源码
+
+仓库包含 [基础场景建模脚本](src/build.py)、[相机导出脚本](src/camera_report.py) 和 [离线图录源码](viewer/)。如果要修改完整的双场景工程，请直接打开发布版 [Moonflight.blend](https://github.com/MasqRd0/Moonflight/releases/download/v1.0.0/Moonflight.blend)。
+
+以下命令在仓库根目录运行。前两条使用 Blender 5.3.1，第三条仅依赖 Python 3 标准库。
+
+```sh
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python src/build.py
+blender --background --factory-startup --disable-autoexec output/Moonflight.blend --python-exit-code 1 --python src/camera_report.py -- work/Camera_check.csv
+python viewer/build.py
+```
+
+- 第一条命令生成 `work/Moonflight_base.blend`，可查看飞行场景的程序化建模过程。后期几何修整、光照调整和 400 个详览机位保存在发布版工程中。
+- 第二条命令需要先把发布版 `Moonflight.blend` 放到 `output/`。它会校验并导出 9,720 帧摄影机数据。前两条命令均会保留已有文件，重复运行前请移走上次的输出。
+- 第三条命令检查网页与机位表。编辑模板或脚本后，可运行 `python viewer/build.py --write` 重新生成 `output/index.html` 和 `output/机位索引.csv`。
+
+已登录 [GitHub CLI](https://cli.github.com/manual/gh_release_download) 的用户，也可以在仓库根目录执行下面的命令，把独立工程和三条视频下载至图录旁。
+
+```sh
+gh release download v1.0.0 --repo MasqRd0/Moonflight --dir output --pattern "*.blend" --pattern "*.mp4" --skip-existing
+```
 
 ## 参考来源与重建范围
 
