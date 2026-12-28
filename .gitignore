@@ -1,0 +1,12 @@
+/work/
+/reference/
+*.blend
+*.blend[0-9]*
+*.mp4
+*.zip
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+* -text
+*.jpg binary
+*.webp binary
+output/assets/model/*.js binary linguist-generated=true
+output/assets/motion.js linguist-generated=true
+output/index.html linguist-generated=true
+*.csv linguist-generated=true
